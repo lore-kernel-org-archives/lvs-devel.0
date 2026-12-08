@@ -1,80 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796588132;
-	b=hEytPRbtU6TnZMl89E85WpTRw0mtZ6dNk3WtOWpTntZ3nRgBK9D9VwbwXgIB9Wjkczuz
-	 ++/2kRxhvePrCdTV4Pm2qSMOjtNpxJei57D08Rh6kQm5zGlJ3P7SvZkksp2YWu7N8hWxC
-	 WO7EoWhuppDBCaJ+L3907ptVPdZTIPtQupAv8P2In064KKFxk+FjaOPltXCuBZYuu9oyr
-	 W8WBpMux1ix4sC2yzkUvn7E/MjOP5/c2TumUaG+3QaWIp0nRn9Ry7l79KMNWpLVGdkuZ4
-	 E7LefPLuY3DX6e4/iegvV+p4txHNkkN/qB/qmF6Je6I1pCxrMZt8loLOae3o1ZN4zVA==
+	t=1796718646;
+	b=aK33Tr2AAmPqZIzQ+bdUuZdKqqyD1TIitGdWMRBx4VGiEMXRuI86xuMkLAYXs0rjVtna
+	 cWhlQCltBpkr0PRDDq6TxqCnh3KXjsp+/iqmw5zucSE3eFPVXqfm2z1Rz5RbMeVQsh/1I
+	 CYJ9FQ3WeyEZr0G2phd+baUu2FqGAjGBcUQVvOrd27SPHXWJE2kYuX/Gek9ntXjvk/P0N
+	 xeS7tLY1Xf9dLbxuP49VEpv28I/kgvrPAWJIxu1mymL4/cYYpMqVReu/faCSDZUmCfYLE
+	 gnSQY0BseoS9kAclnci0noiOS+i5WmkXnHgrR9DNKJ53nSzZysPbYkvZbGKYEwUtDIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796588132;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=KG6uRnQ1n8olbfSbWRdbNQOGt3/nps5G8WckTb54IpA=;
-	b=0O2VrHSK3n0MBLVhbQ1nsLnA/LOpOj8ZeTC/bFWeR1IKRy/zNKo/TVy/rpSuHL6Zk3RY
-	 V+4OdTu5cUdBRVIOeIRNZm65q8OrMurE+zR6Dsak3TqeA7o10arO9GddT493IAOONgmy8
-	 rLTC+tm9fditlWI35arxFBq3SzDRKlwdnCZVoFP2MQqCoQXWpxf3g6RthizH6rt3xPFPd
-	 yJ2YQ9R5kH+RrsghIsuJAKyXcoUjRv4cQyudrA6ve5gAmSkF9VfIwemand6PGuyhDY0xL
-	 3R555mdGRgtFHd4VWxcqowSZq7UaIp1CND5ciBeDPG//xWsvmomuVwc+Wx9+Zuw7NwQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718646;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=CiCa3P7P0Ym8eCYG9YybwmzWVSrduxAgMO3zIAnBMGM=;
+	b=aMx9RFl9UJjuPpXTGGRrl9Q9S4cCWjYbSvyUZUzFl2urBPTh/EO/r55cbTnf6of0y+lP
+	 fAwZkpB8J+yWwzuPgl80n7KD/hIY7e+U03CHfWYQYP3I6R/rdUOZ1rW/mPCgqms5jLAlW
+	 k5GVRY5tnUTYLtjsh+Ck0KDAST5JD6pU+j+E60QT2BQz6JHTHguQX2oxazwJI0IvK9XnN
+	 jTrgpTkpgMSWzBodb12MPkO04Ou5ww6eyT0viS72o4ziCraCSRKDIvia4o2YUMSgwEFd9
+	 V9+eMZIaaMewVOit9Wrte2z1X/2i6wvdhzFzCS8Un+9fDckg7mfQE3iv4fI9evGnDwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=tI1A68mA;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BU5pByvN;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A1DA606A31F;
-	Sun,  6 Dec 2026 20:15:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A1DA606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDACB606A338
+	for <lvs-devel@vger.kernel.org>; Tue,  8 Dec 2026 08:30:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDACB606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=tI1A68mA
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 1951E20FD4;
-	Sun, 06 Dec 2026 22:15:29 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=KG6uRnQ1n8olbfSbWRdbNQOGt3/nps5G8WckTb54IpA=; b=tI1A68mAtyl+
-	P5iUe8++tKImzL8FzvWUxNkaYm97Juw48Avs01rgINDogw+O/qhRH9ilE34NwT6Z
-	KaFlQLcEQj5HrACvco1GPhXIJRN1zGnczva7uCu4ccHv5+jCXH9zRIJmX5P0WeBC
-	t1CYBlSF8FABChFCRcpplw0NFsH4nau50Xq7vevo/fhUhDP2Kr/i6axt4EksYyJc
-	0d2G6u1wHcFERomc9wjmrnfxta3mGwZ8B9Z8clKMpvY2RhjCi1v+iEl2s6XUprUf
-	67UmhfM9Q6cnI53oLLQI6k3Ii1Yh6QS2LrsemRgFoN1vtni2UOwBzGyhnIJ8dMpx
-	I1jOMMSRfjh/+zXHQKvZ9Y8fIXXQPWaBjp0BjP4H5QvEgG/iAZdYCqhEYHLYAPOQ
-	rZKef9r/n7nJZ8wFBW5k3ZI0b0aldycx3a2GVm0kk6XMGMQP9J8e89fzR0NDTy1N
-	4vbjECdmhx1AmUceC7IU5d6CWemiiRfWkQbFbH8CdHPxgw4CfwEOKRGrQMlzht4A
-	hm309ueM/njo7hi19vOOlBoOKYZIXrF7f18xCgY9p80w75fXojJMFUWthwJq2UPe
-	5WZ2PIBuUZDqP6b4pftHvAPpohTlYsPtoVCJRDcf+zcSnXyRMWI1ez5APccKeLsj
-	eaeD/YCFRi8GR5o2MlRCXh97pkzqdPs=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Sun, 06 Dec 2026 22:15:28 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id 7BECF60978;
-	Sun,  6 Dec 2026 22:15:28 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6B6KFOpc088483;
-	Sun, 6 Dec 2026 22:15:24 +0200
-Date: Sun, 6 Dec 2026 22:15:24 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: zhuorao yang <alex000young@gmail.com>
-cc: Simon Horman <horms@verge.net.au>, Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
-        netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
-        netfilter-devel@vger.kernel.org, coreteam@netfilter.org
-Subject: Re: [PATCH net] ipvs: adjust non-SYNC hashing after late destination
- binding
-In-Reply-To: <20261201110012.77694-1-alex000young@gmail.com>
-Message-ID: <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BU5pByvN
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f046b0adc0so29071015ad.1
+        for <lvs-devel@vger.kernel.org>; Tue, 08 Dec 2026 00:30:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796718645; x=1797323445; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CiCa3P7P0Ym8eCYG9YybwmzWVSrduxAgMO3zIAnBMGM=;
+        b=BU5pByvNIzNjfE+6Dudg2YSaTGeW53zIkZ06q+IbftMdCVgPMlRR0E4QMDSrhw4LvY
+         uoDjdTOzExarc7MNWllY2drDFXiDTYPLBHpIdZbGniVhUQQ56499dHoIdtT+R4O6e+7j
+         oQKB7RK4MbqlOQ97GWfXw9MjEYL/mPJynhsdqfwgXcpzYWn9I+S/dmqXTTuNNPvxvH9H
+         4UfLPNpUTueWNP9BjgbFu8WquxZXOM49Z9BtXXhEWE5wggKJAPylj5qKLWPgC1Gdnhpd
+         3/cxk3IRHzpNHw8PxDuO/6dG6TiX7uHyb+CEMtBdktU5bfUc+jrRQIlvBEGKhkGKjwkH
+         Ccww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796718645; x=1797323445;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CiCa3P7P0Ym8eCYG9YybwmzWVSrduxAgMO3zIAnBMGM=;
+        b=dg/S+dzIB+EJEG043wdP8jWAce0OhRvpvG+u3rgZctEJ5qcz6kss2itDWNLw7ECxFu
+         ZC+IztTztUA5oel9+jogZeilAvbADRYlbCMQMSzE8EOHbNndMwHbj3r1eEZ/01kvztLw
+         D1wzlrPv0w9XysKrJ7OCGbMNCEbFlLon/5ZqMzazLgTws7zITb7sKgZTRWvAKVafHOG0
+         8gP3A2i2Wv2B3G4c2/yJPhEKadAiTTOucsrKgAMbaFa5LUzrxNE4mrwRNnRDgWyEAlZZ
+         BLwrs/VXS5QMahgakdYEe8R9ikPHUwMgJB9ViTFty3t/9IKFaTmHA0WEsI70xyogy01p
+         g7WQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvhEXjx6D2Yns1qAQB2Y/CR57AF6skEe7xbuj75t9DoS/Oep9pl8nnAi/CTGv9IEyGDaOLzasJrPI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/3Ze2do+V3MlUhbRgvBofHASrMlhVQSqOLqZrvN33E86xqLqMA
+	8JdaN39DWEEggnBR0rOLY8CvznxXigmwvSENb6SeN3qsLIB60k0Hydpr
+X-Gm-Gg: AZFdTZe+cWoIblGgM4CSPDCMJ65VSg6uLgbBNFtCxcCYrqQnBGNeHlkMUDwq5QuVb1u
+	ux7PjQQhJqbX/uKoyGTEwt2wk9ab3ZkGnn2/KIHiY4gN7w+MPBEvfREKoE+3Nzlqbk4is4Eui2U
+	UexG7ReYlMM0EWJBtsTAMTghInZ++pPb9d8BjhaOpY1XRB9fSAyX0tidBw/yX7bS8tYbKc7QZXC
+	/jCCRDr05rvYjG38vpRtS8NwrCZNeXQDVQe770r6+4HidIk9ixsC2fOip24r/jLbbWl7zfViChk
+	3RLPbt85iG49j5lN2omq03RwPHRkjrbqh0A2slODlwkjKyreNcdQ93jSkUokozilKvI07QTetY8
+	KaStKaYAg+ldt9apwDGB8da5CFoZCCBux/OgvaQMjIcrsCFuD7MiMY3caCsbB8uDhSpaqntawOa
+	SLyfSqTfQ/ogO9lBa1j9L+3EUiu7UwvYcaMRR1mxnIh91q86smSQGJR1431OaqBnD/gSDocJnHU
+	Jf6G5rslp7obisFLec6Wco5S0g8C/+NepZzji76jN+WrOv4vEZdzGH3QHgOs4FAQ7qateXDWdqS
+	f2493uvj9rYacFfMEmpjHDYvLR/pvC16dwiq+x6YcR9S9x+uUmSov0c=
+X-Received: by 2002:a17:903:22ce:b0:2f1:6fcf:fafe with SMTP id d9443c01a7336-2f1ba2588e0mr116151365ad.61.1796718644710;
+        Tue, 08 Dec 2026 00:30:44 -0800 (PST)
+Received: from [127.0.0.1] ([219.152.236.32])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b784e7a0sm63462145ad.6.2026.12.08.00.30.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 00:30:44 -0800 (PST)
+From: zhuorao yang <alex000young@gmail.com>
+To: ja@ssi.bg
+Cc: pablo@netfilter.org, fw@strlen.de, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+ netdev@vger.kernel.org, lvs-devel@vger.kernel.org,
+ netfilter-devel@vger.kernel.org, coreteam@netfilter.org
+Subject:
+ Re: [PATCH net] ipvs: adjust non-SYNC hashing after late destination binding
+Date: Tue, 08 Dec 2026 08:28:40 +0000
+Message-ID: <f9d2087e95994e3fb7bfbf4bac31ed90@kernelpatch.local>
+In-Reply-To: <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
 References: <20261201110012.77694-1-alex000young@gmail.com>
+ <baf2312f-21c2-1eff-f940-fd37a3969081@ssi.bg>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: lvs-devel@vger.kernel.org
 List-Id: <lvs-devel.vger.kernel.org>
 List-Post: <mailto:lvs-devel@vger.kernel.org>
@@ -84,103 +103,29 @@ List-Unsubscribe: <mailto:lvs-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:lvs-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
 
+Hello Julian,
 
-	Hello,
+> Should we instead change the condition as suggested by Sashiko:
+>
+> if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED))
+>
+> because we try to re-bind only on sync message.
+> It is even valid to check just for IP_VS_CONN_F_HASHED.
 
-On Tue, 1 Dec 2026, zhuorao yang wrote:
+I think the HASHED check should guard only the hash-key update, not the entir=
+e SYNC inheritance block.
 
-> ip_vs_try_bind_dest() can bind a destination to an already hashed
-> connection without IP_VS_CONN_F_SYNC. The non-SYNC branch of
-> ip_vs_bind_dest() changes the forwarding method directly instead of
-> calling ip_vs_conn_change_fwd_mask().
-> 
-> A change between MASQ and non-MASQ changes whether hn1 is linked.
-> The resulting stale or missing hash node can be accessed by connection
-> lookup, resizing, or expiration after ip_vs_conn has been freed.
-> 
-> Move the hashed-connection update outside the SYNC-only branch so both
-> late-binding paths use the existing helper.
-> 
-> Fixes: f20c73b0460d ("ipvs: use more keys for connection hashing")
-> Signed-off-by: zhuorao yang <alex000young@gmail.com>
-> ---
-> 
-> Vulnerability report
-> 
-> Affected versions: Linux 7.4-rc5 and 7.4-rc4; vulnerable generations are
->   kernels with IPVS double hashing introduced by f20c73b0460d
->   (v7.1-rc1).
-> Trigger conditions: IPVS backup synchronization must be enabled,
->   ip_vs_ftp must be loaded, and a TCP:21 service must have a DR/TUN real
->   server. An unauthenticated sync datagram and FTP PASV flow can create
->   and then late-bind a hashed non-SYNC connection with dest == NULL.
->   Configuring IPVS and the service requires CAP_NET_ADMIN; injecting the
->   remote sync datagram itself does not. Related work: 712d2993bea5 added
->   ip_vs_conn_change_fwd_mask() for the SYNC late-binding branch; this
->   patch covers the remaining non-SYNC branch.
-> Reproducer status: Same-version Linux 7.4-rc5 KASAN QEMU: unpatched
->   kernel produced 15 slab-use-after-free reports (13 reads and 2 writes)
->   in conn_resize_work_handler/ip_vs_conn_hashkey_conn. With this patch,
->   bind removed hn1, expiration and forced resize completed without
->   KASAN, and the kernel powered down normally. The test harness drives
->   real IPVS connection and destination-binding code; the final network-
->   only FTP/sync injection chain has not yet been demonstrated end to
->   end.
-> Reproducer material is intentionally withheld from this public message.
-> 
-> AI assistance: DeepSeek identified the issue and drafted the patch.
-> The submitter reviewed the code and certified the Developer Certificate
-> of Origin.
-> 
->  net/netfilter/ipvs/ip_vs_conn.c | 15 +++++++--------
->  1 file changed, 7 insertions(+), 8 deletions(-)
-> 
-> diff --git a/net/netfilter/ipvs/ip_vs_conn.c b/net/netfilter/ipvs/ip_vs_conn.c
-> index 83d8a9153a34..ad3671288b3b 100644
-> --- a/net/netfilter/ipvs/ip_vs_conn.c
-> +++ b/net/netfilter/ipvs/ip_vs_conn.c
-> @@ -1134,17 +1134,16 @@ ip_vs_bind_dest(struct ip_vs_conn *cp, struct ip_vs_dest *dest)
+ip_vs_try_bind_dest() is called from the synchronization path, but it can ope=
+rate on an existing locally-created non-SYNC connection. That connection stil=
+l needs ip_vs_conn_change_fwd_mask() when the forwarding method changes. If w=
+e make the outer condition SYNC|HASHED, the non-SYNC connection would also en=
+ter the synchronization-specific inheritance path and clear flags such as IP_=
+VS_CONN_F_INACTIVE that are not part of this fix.
 
-	Should we instead change the condition as suggested by Sashiko:
+Checking HASHED after both existing branches gives the helper the locking req=
+uirement it needs without changing how flags are inherited. The patch therefo=
+re moves only the hashed-connection update outside the SYNC-only branch.
 
-https://sashiko.dev/#/patchset/20261201110012.77694-1-alex000young%40gmail.com
-
-	if (flags & (IP_VS_CONN_F_SYNC | IP_VS_CONN_F_HASHED)) {
-
-	because we try to re-bind only on sync message.
-It is even valid to check just for IP_VS_CONN_F_HASHED.
-
->  		/* connections inherit forwarding method from dest */
->  		flags &= ~(IP_VS_CONN_F_FWD_MASK | IP_VS_CONN_F_NOOUTPUT);
->  		flags |= conn_flags;
-> -		/* Changing forwarding method for hashed conn can
-> -		 * happen only under locks
-> -		 */
-> -		if (cp->flags & IP_VS_CONN_F_HASHED)
-> -			ip_vs_conn_change_fwd_mask(cp, flags);
-> -		else
-> -			cp->flags = flags;
->  	} else {
->  		flags |= conn_flags;
-> -		cp->flags = flags;
->  	}
-> +	/* Changing forwarding method for hashed conn can
-> +	 * happen only under locks.
-> +	 */
-> +	if (cp->flags & IP_VS_CONN_F_HASHED)
-> +		ip_vs_conn_change_fwd_mask(cp, flags);
-> +	else
-> +		cp->flags = flags;
->  	cp->dest = dest;
->  
->  	IP_VS_DBG_BUF(7, "Bind-dest %s c:%s:%d v:%s:%d "
-> -- 
-> 2.56.0
-
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
-
+Thanks,
+zhuorao
