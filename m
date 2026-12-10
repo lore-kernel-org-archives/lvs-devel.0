@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796913539;
-	b=ZR+l8Anl3QP7ZmpkkLfqYMFdWtM69E9hF4tt5db/vLw3m63+SNrGxQhaim/U6jqPJ2Jp
-	 c6TpGMW/mxsHKb/tqFkOnqUXKwWFFAxL0B3D1BCqCoKWdKkN9HUlsySQrBhPAg7P2h1ii
-	 D/YconL8KZ5qxC43J0yKdTuyLkUY8gSdnOk1YX8j7dgRz+zN9orcuyfwZe2GK7ViWwbsl
-	 FvEUNhzfZzcddedmYkKGnPvqnpJNpjVMtRcGIq4vGoRAKIYPe0NJjEgmcJr1CrLqvFlPN
-	 HAAlrB/qTxzxtiJpTHmRPWsTrOLSwmhGNUzM7o9EbB4H3a4Q2ARowXfAnGwGy4WwtYw==
+	b=FR9ec9LdcqtbdtR6zFAq0UN5sF5WwHK6X6c9IZSZVa8GLcgJZLnjSpwqb5cSb07CZUUH
+	 MdgI85k1+89h4k98nXz6MH6Fwa+W7jP0wbAtkWkT6EnQ7GbyoozElIgXvcL8Am9/tY2nx
+	 qi5Fh/kdKMArliHHRCkfyVTyHfXzythIVe+022Y1qIZNU8ysPl2yTyew3XUACiBHKhnvV
+	 fC7Swj7aAFO9tQh50zQICssRgNE8lsjlMQY38DWGfeFeAXmnEL2BYaQ8r/2KfaVl+w5uI
+	 00yUv88D7ZBEvZbicNcguW1woBWuh4k0bwrDKqmpoJdomhWFLlihGYPizw9lRAvxFrg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796913539;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=jE6/msziShcHklvY5L7q5gZLfLykZ8g4wc+Lhxy+nhc=;
-	b=Om4qi1WEnC4RGZsNDLauhZBuoEOyPayhflOdVR6PYdIb3o9p0xzeIYeNF42OrnAGucXE
-	 xT5wzr6eZrVk/RA8s/y25ElxYH0MUywBdahOs7+BbfrlNAZ7lpxCIb5H9FPN3wimFwWaq
-	 bBbHEWg6hsoV9XSVdyzh9cJKXE28qzJ4RYUgcOXUuK5nBeQT2eY2WZnaO/0CFBD5N9NMj
-	 ZEH6hsccsftBil7xGqBY2O1MZeaEZNHCKPQBbMBN9+nrwwesLKvFiynujptcLQO6ZSrUn
-	 wtNDuX1tzBSGP04QYdN+YaG5cOREQAQhBGMkUvMhsn5/t2uSxPnsMzGagZYDS9Ppa0A==
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hftkRJDkNvsgVDv5CMBtFZncGPPip1E3dVrjTvs0jTE=;
+	b=HpX7Dnfl8DxU9eizjZX6FwVwpLitxYG6NGM6PyP2aL224Saheb9IGAw0ZZHCk1L7+4yB
+	 Shw0yG3LVPvhnHn5YQkdtnZmRE8KdH7EePfbnnlfowvSOiX+Q3BWL0pDJTF0lYKZoGNRP
+	 GljFYyjv07453NVeJ29iJXwfRazVhI3cTbQoai1sY2YFv5W3rtysC9JDQ2EtxoeAZo77j
+	 ypmuJOVF2oP7d4TVML2/GyTuDYu0u1OvNlrbAHoQRYGhO//w2YSeTPO12MwAcioNWIewm
+	 hOfAUnqExD8HZhKy/ICjZiNNhRmW3iO8vfrP+3pphIVervG+SII+rEziCMz1ZlUG93A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZHzrMqJ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEinl8kC;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26540606A32D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83977606A32F;
 	Thu, 10 Dec 2026 14:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aZHzrMqJ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NEinl8kC
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796913538;
-	b=pOaBjGCMpHtPXz8t0idICdgPEigjJMGyqZ8fzHAMNCKd7jTVsPQEqoBHPal5cPebs/F1
-	 AJbAi9IM2MMY1BT+zCF15A3lI/zw28aPucDqU+rnzqDj/FX+6MO5kfMjmCZGYhdSqI/F4
-	 02NVurntoaBUyCUfkbPHt4mCGQfTHRmid2VMMmp2HpeahEPxyn/pkwj9Swvw4/Nxmi+q3
-	 AiJyLptZsmP6WH9KRiBHjm60aFHDsX0Td5qJ0iRUISSYjasVXET31mE8pUluw9ZkF9+y0
-	 ByoEiRHUqVqwH+E01PRU4HCoKQJvZlFnHfP1mYU9dGTT4L8uKZRpsWbf6Lbdb6RTTCw==
+	t=1796913539;
+	b=o3peyEXbrOmEpMZZCe5iZYyqViHLC6ROw+Vd7SdTuZobkbMASozeEuD3EitEF+WaBgSm
+	 CDhrK99W+N/qyw0SQg7e1VnApsAS6UFpa2gnlAmJVMYyoL3xUCRd8cy3ye5vLNb7BciEz
+	 OVt0oswzt1oPzRQjzi4cJ0+ImucCqO9JubcIqt2hItBPxcWpW5k7yEw3UHO5KtuCQ5uvl
+	 29+UtlTXkV+EjO8NPFthDAK7gexXij2sogAl9hhVsJo5wGLn8Hr8p60ftooBob4A0BO8k
+	 W64qWPjdj0U7pk4U7TOAdsOFPvqysGFeg1AVBkvACxnPI6Gt+BiGwiIVRGJYgiGZCcQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796913538;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=jE6/msziShcHklvY5L7q5gZLfLykZ8g4wc+Lhxy+nhc=;
-	b=bXr2LwYEoGbX3J0Hri7OXn7sf6Jis/HWrCIpRgU8CHA0EzBKdY27AME7zxWsSYX2HnG5
-	 fX3fXe49KNsEDMHZwupGdS7yMRNsDLTiTFVvBlVwbRdtKf41FzOjCQUZQ8kep0VZXu8Wl
-	 LInfKR8P/ZsvHJluSfCEo6LuPU8Wg15W/UMmivjNg2emW8/xvcgKBQrE//L0pafnwNZgS
-	 8ZTNE657umSNMfaLkvUva4EnWvxZP+XJhvU1+BiR9kmjyXt5faGRDl/8WvJnXURxaaAGv
-	 cqc9llVnXqJb2i9rEa0pq8v5N0+7fxms8+Sn7RxAxLWaXDa3orcZH7K4u+Qsl9jatxQ==
+	c=relaxed/relaxed; t=1796913539;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=hftkRJDkNvsgVDv5CMBtFZncGPPip1E3dVrjTvs0jTE=;
+	b=xp+jR7/VaRvL4zWNhlNmwNbtvCwYOoQ7ECKOPFplA8ti6dIuZqaYTaIsMjUJGQzaBVzH
+	 XbEPGpfs937WgkX/9TMXccDJ/3Aac5+338IVYCleoLW2PQqluZToqOTOvs00w1O3YaPjl
+	 Zzq9kAVOqdaG0KVRkxuV/Dc7q6+Z5h9rMQcxgXQVxjMnSoOrsN8x9PSJ8//yPA8+PyQz4
+	 GGU9Omggo+MTaVjSgbMpvo3bG6yzdEUawadZ5ooBnc+ZgvbwKXOqkGio7H5YYOGbDYiRy
+	 dq1JN47OA64WUECmxFOhkpgAqJywpdK7MU9Coekg0Re8ZGeZZIbpIXoJU7ncOhHzVwA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 61E581F00936;
+	by smtp.kernel.org (Postfix) with ESMTPS id D2CAE1F00A04;
 	Thu, 10 Dec 2026 14:38:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796913538;
-	bh=jE6/msziShcHklvY5L7q5gZLfLykZ8g4wc+Lhxy+nhc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=aZHzrMqJdwjey6Bg5iD4Er9fYprMIJCK5+NvIwDm38ZzM2Zw75m09qrgpUY+QSqDu
-	 jmCWiL4nLRHXtqFMIQ0z7BCM9Ok632LNKZuWb11in6zG8Y30CWqH6V7YhRmL8Zxkz2
-	 XUji3JLxizhszSmdWLN9x+gkSBlwLDYRv2vy0uKfD3wkwdoE6YtNBLEdqhNGSTHT2C
-	 6TuBZ3W9G/pchqvNXNtUg4zAFn/2qf9VEx59xwpnn0QtVo+aPS6+Vl+CS404/Xzvih
-	 Pk4Q4b0vIMOfPCyuBygrnJFJmWmhMjQqcA7fabAPQ9DUKpRgCDt70GPqAAWYXM0Jqm
-	 MVc7jqaKm0rgQ==
+	s=k20260515; t=1796913539;
+	bh=hftkRJDkNvsgVDv5CMBtFZncGPPip1E3dVrjTvs0jTE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=NEinl8kCwEFS4uXTUud+mvzkelJ4GvE7S5bEIKBEAxb1Nu6Ne20Y9A91Xv0LjzvGX
+	 acIHp7KvPLvPU62rZttbFK3iuqdALSAmEDxWinYhgkP1W5hM7U1DLLzH4a22aLJaYR
+	 UD6eI5CtXopfRl0d8L+k9LdjbptqwQsnilTt8eJBVkqGEGzEqjOP5KiLRGl1fFKAB+
+	 fh2bXtQ757Z+Qpujdv0SNf2LRDH+o1e0lW/v9ud1MAGOnng8smCcSVFdNkgtekXmaQ
+	 N3nuvvIWtG4jKZqVQ4n82LXF+9XNo9hW4wDWGD7WrSHjNpY38SEmDHSooGpi9lD33k
+	 VjubRUjLxFISw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8AB59520F9;
-	Thu, 10 Dec 2026 14:38:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 5262A520F8;
+	Thu, 10 Dec 2026 14:38:58 +0000 (UTC)
 From: James Sawyer via B4 Relay <devnull+james.jamessawyer.co.uk@kernel.org>
-Subject: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates for
- local routes
-Date: Thu, 10 Dec 2026 14:38:52 +0000
-Message-Id: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
+Date: Thu, 10 Dec 2026 14:38:53 +0000
+Subject: [PATCH RFC net-next 1/2] ipv4: ignore ICMP PMTU updates for local
+ routes
 X-Mailing-List: lvs-devel@vger.kernel.org
 List-Id: <lvs-devel.vger.kernel.org>
 List-Post: <mailto:lvs-devel@vger.kernel.org>
@@ -85,11 +84,9 @@ List-Owner: <mailto:lvs-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSwrCMBRFt1Le2AdJkChOBRfgtDhI41UjbRLyk
- ULp3k11eO7nLJSRHDKduoUSPi674BvIXUf2ZfwT7O6NSQmlpZKCx2DNyCnU0io7RY5TqYwDzP6
- oBwOhqX1jwsPNP29P18t5yzwKe8yFbv9BrsMbtmx2WtcvfmJOz4oAAAA=
-X-Change-ID: 20261210-local-route-icmp-pmtu-e7ea486bae06
+Message-Id: <20261210-local-route-icmp-pmtu-v1-1-7ea407a05d22@jamessawyer.co.uk>
+References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
+In-Reply-To: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk>
 To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
  Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
@@ -97,72 +94,76 @@ To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
 Cc: netdev@vger.kernel.org, Julian Anastasov <ja@ssi.bg>, 
  lvs-devel@vger.kernel.org, James Sawyer <james@jamessawyer.co.uk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796913537; l=2685;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796913537; l=2301;
  i=james@jamessawyer.co.uk; s=20261203; h=from:subject:message-id;
- bh=sHvsOUuwCfTwBaIVWl5XShvMpaDyk8GeaTxO4/HFD94=;
- b=YwLESDxgY5RIhA/H3mdZBhHLLAAs68Y9JNclcLdXV+erFsre5DaOL0mWhDwYt3mYPK8okp9Iq
- sDjvNebaDIYBFPzyK3sJwPZpdGHxswUDkBDkp8Gaf6MW6U1wH0FwOqq
+ bh=YOF7jR32Xc+oqlMDQc76ZG/Xb34A51lYOQtFpdVuJu8=;
+ b=nYyq6Ih2HCtdJHVNNT2a6Gx2p/fZFvZjqPlE5WwbzQ6TxnLcNOeFezaVfKzXuoCz8RHadyURv
+ ctjEu0TkuJjAcMiLFw/qwjMC3uPuMZkgx1y7Pbyx46D4+DHcey3ZEQI
 X-Developer-Key: i=james@jamessawyer.co.uk; a=ed25519;
  pk=97d0xHacZOmlJXs5Pj8Vv8mVWW2CBNhqBLMVT3VQjis=
 X-Endpoint-Received: by B4 Relay for james@jamessawyer.co.uk/20261203 with
  auth_id=1733
 X-Original-From: James Sawyer <james@jamessawyer.co.uk>
 Reply-To: james@jamessawyer.co.uk
+Content-Transfer-Encoding: 7bit
 
-The socket-less PMTU handlers, ipv4_update_pmtu() and ip6_update_pmtu(),
-apply the MTU from an ICMP error to the route for the destination of
-the quoted packet. They do not check whether that route is local. So
-any host that can reach another can lower the PMTU of the other host's
-own addresses: 127.0.0.1 and addresses on lo for IPv4, and the host's
-addresses and addresses on lo for IPv6 (not ::1). One error lasts
-ip_rt_mtu_expires / ip6_rt_mtu_expires and the next one renews it.
-With default sysctls this takes the MSS of new loopback TCP connections
-from 32741 to 548 and makes DF UDP sends to 127.0.0.1 over 600 bytes
-fail with EMSGSIZE; on IPv6 the local MSS goes from 32732 to 1208.
+From: James Sawyer <james@jamessawyer.co.uk>
 
-This is an RFC because commit 097576468448 ("ipv6: allow PMTU
-exceptions to local routes") allows exceptions on local routes on
-purpose, for IPVS with a local client and a tunnelled real server. As
-far as I can tell IPVS creates those through dst->ops->update_pmtu(),
-passes only outer tunnel headers to ipv4_update_pmtu() and does not
-call ip6_update_pmtu(), so these patches leave it alone. Julian, is
-there anything else that relies on the socket-less path for a local
-route?
+ipv4_update_pmtu() looks up the route for the packet quoted in an ICMP
+error and applies the reported MTU to it. icmp_err() (for a quoted echo
+reply), the UDP error handler when no socket matches, and the IPIP,
+GRE, VTI, ESP, AH, IPComp and xfrm interface error handlers all call it
+with nothing but the quoted header to go on. If the quoted destination
+is a local address, the lookup returns the local route and the
+exception is created on the loopback nexthop.
 
-Testing: net-next 984c1923938c with and without this series, KASAN,
-in a VM, network namespaces over veth. Forged errors come from a
-second namespace.
+A local route only carries packets that are delivered locally or sent
+on by IPVS. IPVS updates the PMTU of a local virtual IP through
+dst->ops->update_pmtu() (maybe_update_pmtu()), and it only passes outer
+tunnel headers to ipv4_update_pmtu(). So an ICMP error that quotes a
+packet to a local address does not describe a path this host used.
 
-                                                 without     with
-  ICMP mtu 600 quoting 127.0.0.1 -> 127.0.0.1    mtu 600     no change
-  ... quoting a /32 on lo                        mtu 600     no change
-  ... quoting a remote destination (mtu 1300)    mtu 1300    mtu 1300
-  ICMP mtu 1200 for a TCP flow, in-window seq    pmtu 1200   pmtu 1200
-  PTB mtu 1280 quoting the host's own address    mtu 1280    no change
-  ... quoting a /128 on lo                       mtu 1280    no change
-  ... quoting a remote destination (mtu 1300)    mtu 1300    mtu 1300
-  IPVS: local client -> VIP on lo, IPIP to a     VIP mtu     VIP mtu
-  real server behind an MTU 1300 hop, 2 MiB      1280, ok    1280, ok
+Any host that can reach another can use this to lower the PMTU of that
+host's 127.0.0.1, or of an address on lo. One fragmentation-needed
+error, MTU 600, quoting an echo reply from 127.0.0.1 to 127.0.0.1, on
+an otherwise default system:
 
-No KASAN, lockdep or WARN reports in either kernel. The series was
-then rebased onto 71a58f7ebc7c; neither file changed in between.
+  $ ip route get 127.0.0.1
+  local 127.0.0.1 dev lo src 127.0.0.1 uid 0
+      cache <local> expires 599sec mtu 600
 
-Not tested: IPVS over IPv6, and why ::1 is not affected.
+The MSS of new loopback TCP connections drops from 32741 to 548, and
+DF UDP sends to 127.0.0.1 over 600 bytes fail with EMSGSIZE. A /32
+address on lo is affected the same way. The exception lasts
+ip_rt_mtu_expires and the next error renews it.
 
+Skip local routes in ipv4_update_pmtu(). Socket-based updates
+(ipv4_sk_update_pmtu(), tcp_v4_err()) are unchanged.
+
+Signed-off-by: James Sawyer <james@jamessawyer.co.uk>
 ---
-James Sawyer (2):
-      ipv4: ignore ICMP PMTU updates for local routes
-      ipv6: ignore ICMPv6 PMTU updates for local routes
-
  net/ipv4/route.c | 6 +++++-
- net/ipv6/route.c | 5 ++++-
- 2 files changed, 9 insertions(+), 2 deletions(-)
----
-base-commit: 71a58f7ebc7cdd7a9aa4de60749280058e1044a7
-change-id: 20261210-local-route-icmp-pmtu-e7ea486bae06
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Best regards,
---  
-James Sawyer <james@jamessawyer.co.uk>
+diff --git a/net/ipv4/route.c b/net/ipv4/route.c
+index 02f043e67b71..9784b815d178 100644
+--- a/net/ipv4/route.c
++++ b/net/ipv4/route.c
+@@ -1138,7 +1138,11 @@ void ipv4_update_pmtu(struct sk_buff *skb, struct net *net, u32 mtu,
+ 			 0);
+ 	rt = __ip_route_output_key(net, &fl4);
+ 	if (!IS_ERR(rt)) {
+-		__ip_rt_update_pmtu(rt, &fl4, mtu);
++		/* A local route only carries packets that are delivered locally
++		 * or sent on by IPVS, which updates the route's PMTU itself.
++		 */
++		if (rt->rt_type != RTN_LOCAL)
++			__ip_rt_update_pmtu(rt, &fl4, mtu);
+ 		ip_rt_put(rt);
+ 	}
+ }
+
+-- 
+2.56.0
 
 
