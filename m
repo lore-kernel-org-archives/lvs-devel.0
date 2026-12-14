@@ -1,84 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797276240;
-	b=wCVM4HZzTlc+y5nHZJJzWxWXeqe0wRJ3HR6O4O8n4Gton7RyhymKZghPNvo3OI+iShwh
-	 NbWw8JfYiSjQbSLxp9rfJOrmuQcZuINvzERMYAh1EDCgL6FgAcFe/mFL2n2wZ6OoWa9Ex
-	 34YsfB8o/TRAlQ7M9sndmPKZX88QcOAhfvDWj1xjCGRe6+lReAAe/v8RL7xN6/LP5jIbY
-	 tVpVsnC6asWg8OSbU8EaI9BCSZaqxzSZ0hCyShqWEJJGqQxhQX9bbdJLUczlABHzbbTMa
-	 14RDrvzdCMVzhbUBPNvSp15mqgSb++fBLJMwUiyLC5vRp1BDdxdLvOl1VCmLuwa6rVw==
+	t=1797283656;
+	b=pzNpYgkx6onb96clqwQhtIvBvuUR9FeVfD1K7tmFiYluUpHXHNjwNvchDThQKXGmv0+R
+	 lHODXdWNDiKBjyZr9ZyjV5/0eD4bVfSDG80ZWSKqR/H5cIIkgV+TAOt8cE4585S9sXvoX
+	 U2cqZTDRHVT86gHUjFPS+2rF3VE0Fl4q+k4mRfnOsDvBJz7s+E0Q1+jJMOTYG+BIIEh6r
+	 SferazdXBVhWUQka8az5uLkCI1JBdcqI+LdThmGy4GA0FUpqlSFpZL1CGhia73YnGq00K
+	 Sf8Yv8m7rly5E9Tc9v9r0XErTXVvcsfsfMDEk5dVg+aBiBRM93QQPOXhv+BDW71xFKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797276240;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797283656;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
 	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
 	 Content-Type;
-	bh=EZQRruVvgK+JZxwL3rdNwR7eyvBjlWZvcAKR5ovSir8=;
-	b=O52VowYiwukPsLHPH9VoIQ/uVCtAMv8/S1MtyE2doyTd5wW0TkPqQmqXFTvUiA4Pl7Ps
-	 w9HY+xo+uTnZztFPZmxWVoGRv4lrBYYMOqHi0e/WPPswbp2cH659cRueeMw51hyaVWdwU
-	 Y7rxeenEu4hT2OrdwOxNlS3mR1gZepkLso9bIfAoT3cVOJu9eAAi1/L0pwObE8q7rXDg1
-	 YOz4UbQw1CmGS53XJeot5rkfgJ+2XG7gXBM2z99plN2vpA+tkSQTnUXUMtg8yUkUoDcw3
-	 KI3DBnpKfxoKGBLbKZaS/yUz6frat6tOPIYCo5aojxizd1f+bA3lGL5cKNsqfm8NlOQ==
+	bh=FLGDMq1XGgefNu8ogwck1jVyxyAtE52H2YwKb2bJC90=;
+	b=nnn4SPzRF60r5thsHZcLE3BNTEwSrHWUx9eCgfWi6TsdHsKpD6DqmzphebAhyMDVv2jO
+	 06WRK4Gg6GETJV7dikns0aSZO6slYxb2ZRmzFsNx+pFFBjkDs+7prBPtBNjhn5GL3sNN5
+	 2ildsS/pO5N+KlMt/hxhIEbfHa6XcomNPdkIvpOPPZy/Z8J+PMLFYFMV7eGJOfc1+AD35
+	 UHwdeMS40X2rz+s3yEufmfDLVITViC3jTWvzCdQM2fd97Lw+l9DtLU/6ruhZL17fXX6ML
+	 n6ETyg7dgqiPEw5s/WI6n9RF9tQ0tcx9L9WrJ/6/rvfc9ge2m/CuTsQOq9+3yvjmuNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ssi.bg;
 	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=pAgj6uc8;
+	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=VhX0zTDR;
 	arc=none smtp.remote-ip=193.238.174.39
 Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD1C606A31D;
-	Mon, 14 Dec 2026 19:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD1C606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B606B606A32E;
+	Mon, 14 Dec 2026 21:27:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B606B606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=pAgj6uc8
+	dkim=pass (4096-bit key, unprotected) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=VhX0zTDR
 Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 7AA6C21051;
-	Mon, 14 Dec 2026 21:23:50 +0200 (EET)
+	by mx.ssi.bg (Potsfix) with ESMTP id 0CE4720F8C;
+	Mon, 14 Dec 2026 23:27:32 +0200 (EET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
 	:content-type:content-type:date:from:from:in-reply-to:message-id
 	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=EZQRruVvgK+JZxwL3rdNwR7eyvBjlWZvcAKR5ovSir8=; b=pAgj6uc8ic0a
-	url8YZeH+KUOsm1ft7j6DCK+yNjVEZgXAnfm0hexNrgGkGP5q38KVM2/UOMw28Qj
-	pevu5PVEpW5BNVhRnV/vIQDmBQXJlg/ZY0jUxpfV/f0BHWalykTclajBLUx7XBHR
-	oi0Yzl0my9eGtdgQEzgB/1k75tlxjA+VecYacYP5piV9zIjkEKAmkBaBrpSL8eEr
-	MYCBm4txAPtXfRKCuTHNPMlqWSEAw4auT9AVb3QMT1Xnu8su60KwNJlLLVYfz4X3
-	lWehUGsv5VNWMOE6C0XzOxpM9P/+oIa9AHGSv1kX9D6UHpHkigJktug/xxrvGyq5
-	ANV6xY+ATgCloWw0Q4POu/fHqq6yPr4SY/qTC6PEcAXMXV2AdXEUuWzFlcZ3qRcq
-	1G4/6BdjyUKWdz/HaH6g/movxtt5nn52tfmzp9PxFSSDV8aUztZ6gFLtLwHlJx9P
-	5EC3RH0Dbj19AOObVtzGfONAWEZknWQPHEisJby4PmN72VEZSEImjIjFFSabCvad
-	OgdPyrT4/FCz3W23hE2KfwZ/Bu0ReI6unOZZXwz3hQg4NglD6ykIU0ywBDV63F+w
-	rB+GJjYItpkenYR+DTfdFGYni8USkTyRSrVJZcxk6uCo+OUt6b0Ne5J7/VbX84c+
-	M0EeP0iehGsXedFcwJxxN/f06D242Jg=
+	 bh=FLGDMq1XGgefNu8ogwck1jVyxyAtE52H2YwKb2bJC90=; b=VhX0zTDRE4jE
+	PeMKJuFtrYMPWvt4i5mLYhPI2uhwp660+s+soGwmKh+s4zNkzg/VoxD98iu4dxWL
+	wEDq9qWSdNEQ9LpOy5OC7Nnx+Ml9umBzvIltqiWcRNH+5I9Dck7Y8lZ5QPg5VKVE
+	gb0hTTcP8S7PEIDFLHoj8RqpjrNTP8bvdV+80PbdJufCw0IRUkP+QIlRsb5SRG+m
+	QxPSHJZ678cXxGzLKb1ewuEb6yVQ6GAyvpeNYggAbSVAKIWdMY/9BnT6NC9sbBtd
+	C9S8csILz+PXIgrKuo+IdLsID4dYDbvag4jH2BN6j9oEYfkom+MfPmZ/mNeqjlpK
+	4V13cXqlmuzXM2BxVLtFHEtzVjULoGgx7Szms3zaHFTDsYGmR25FwQ4kMqaGtybn
+	lCQItIubSu95ZgIXMvtlU48hC61AAZD/3uDUkv9rs7sIUB/i5TUdyyFhBRO7fCY/
+	5CBUqVCz8/W+f0tREvzgrmQVsFFTj+dSTiPsnv2OIeaY8+FamBiSJqaPU0Kqf6sX
+	6H765q0mTo/NI0Ww4Sv5pmu2jmwDvZh69v47W9QkL04YLUQjo8g46K/VLGtnxrb9
+	DxJ8PR04ieKRBYRJj+HdGHL8Gx4ZccC+KymN3xlq6xa8NDcCCIgUJmHHUy6WQjaF
+	ASTgTgX/04WH3xr6mU4za2RY6pjboYo=
 Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
 	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 14 Dec 2026 21:23:50 +0200 (EET)
+	Mon, 14 Dec 2026 23:27:31 +0200 (EET)
 Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id DC53B60A46;
-	Mon, 14 Dec 2026 21:23:49 +0200 (EET)
+	by box.ssi.bg (Potsfix) with ESMTPSA id 6E2AD60A46;
+	Mon, 14 Dec 2026 23:27:31 +0200 (EET)
 Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BEJNdLA100521;
-	Mon, 14 Dec 2026 21:23:40 +0200
-Date: Mon, 14 Dec 2026 21:23:39 +0200 (EET)
+	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BELRTkh114353;
+	Mon, 14 Dec 2026 23:27:29 +0200
+Date: Mon, 14 Dec 2026 23:27:29 +0200 (EET)
 From: Julian Anastasov <ja@ssi.bg>
 To: James Sawyer <jamessawyer@protonmail.com>
-cc: James Sawyer <james@jamessawyer.co.uk>,
-        Pablo Neira Ayuso <pablo@netfilter.org>,
-        Florian Westphal <fw@strlen.de>, Phil Sutter <phil@nwl.cc>,
+cc: James Sawyer <james@jamessawyer.co.uk>, David Ahern <dsahern@kernel.org>,
+        Ido Schimmel <idosch@nvidia.com>,
         "David S. Miller" <davem@davemloft.net>,
         Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
         Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
         Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
-        coreteam@netfilter.org
-Subject: Re: [PATCH nf-next] ipvs: use the forwarding path MTU for forwarded
- packets
-In-Reply-To: <KH7C9O0oFuHqQNi2sIgI1H2AXmRKnSfdlXXi8RnpIOrLhFG4q2ID6o1P47BNVukevd-xQ9cfL5HObpjBb_Swce3cnB4kIyy7nVQQBSmfq7U=@protonmail.com>
-Message-ID: <49e6508a-d080-3b52-a8c1-ee83b634e255@ssi.bg>
-References: <20261204-ipvs-forwarding-mtu-v1-1-14146b72e2e5@jamessawyer.co.uk> <9f67048a-0af1-fa90-8425-3ec152b5bb68@ssi.bg> <8g_Jtu0ubvhDWkTcIl9BgNqNHqE5X7RQv7uxPwbzoX4LXbyK_ir2Z7YA0_cQAz8IdbGqGAKn9g4xv9a2oTMt8TxD7TFZwBzSnF-9gymKOcc=@protonmail.com>
- <a297e212-4b6c-b865-5ad3-42c8d732e5f3@ssi.bg> <iiUcJ8R98oat71GqiuPE0x7yI4D1VeU8mdjyeKtHRb1omnHvlTl9IaKR4xxE9x3M0WE0lnBCT650NnEkCr-GQESnJz7zxSZ56DeGrBetEO8=@protonmail.com> <4431e955-630e-3463-f9b4-09838f3f8c4d@ssi.bg>
- <KH7C9O0oFuHqQNi2sIgI1H2AXmRKnSfdlXXi8RnpIOrLhFG4q2ID6o1P47BNVukevd-xQ9cfL5HObpjBb_Swce3cnB4kIyy7nVQQBSmfq7U=@protonmail.com>
+        lvs-devel@vger.kernel.org
+Subject: Re: [PATCH RFC net-next 0/2] ipv4/ipv6: ignore ICMP PMTU updates
+ for local routes
+In-Reply-To: <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
+Message-ID: <ea612267-7b71-7b19-1f73-1e7a837ed7a5@ssi.bg>
+References: <20261210-local-route-icmp-pmtu-v1-0-7ea407a05d22@jamessawyer.co.uk> <9c594deb-86c2-bbb4-67c4-8e6a87a7dd07@ssi.bg> <1KbisKAd2uOBP9U5On8tBgTxhlbvcdom-2qwzVmL2-EGjeKm4BvNiO8e7KYsDHUHT0pMvGeSC89QnXgjvhETAwl1RgsYBr_EkTJTd_W4dJI=@protonmail.com>
 X-Mailing-List: lvs-devel@vger.kernel.org
 List-Id: <lvs-devel.vger.kernel.org>
 List-Post: <mailto:lvs-devel@vger.kernel.org>
@@ -98,103 +94,67 @@ On Mon, 14 Dec 2026, James Sawyer wrote:
 > Hi Julian,
 > 
 > On Fri, 11 Dec 2026, Julian Anastasov wrote:
-> > No, we should keep the ignore_df. We already have MTU checks
-> > for the original packet and send ICMP error. With your patch we will
-> > have correct MTU check for forwarding. Later, NAT or other hooks
-> > can modify the payload and exceed the PMTU, even the wrong (for
-> > forwarding) dst_mtu() value in __ip6_finish_output()->ip6_skb_dst_mtu()
-> > and ip6_fragment()->ip6_skb_dst_mtu(). As we mangle and can create
-> > expectations, we do not want to drop. May be we should set IP6SKB_FORWARDED
-> > in ip6_forward()/IPVS and check it in ip6_skb_dst_mtu() instead?
-> > This will match IPv4.
+> > For the remaining dsts they will get ICMP messages sent
+> > from ensure_mtu_is_adequate(), so ip6_update_pmtu() still can be
+> > called by udpv6_err_update_exception():
 > 
-> Agreed, ignore_df stays. I have v2 as two patches on net-next plus your
-> "ipvs: pass correct sk to update_pmtu and on tunneling":
+> You're right, and thanks for the pointer. I reproduced it on net-next
+> 71a58f7ebc7c with your "ipvs: pass correct sk to update_pmtu and on
+> tunneling" v6 applied: an unconnected UDP local client sends 1400-byte
+> DONTFRAG datagrams to a VIP that IPVS tunnels to a real server with a
+> 1360-byte tunnel MTU. Without 2/2, the Packet Too Big from
+> ensure_mtu_is_adequate() puts "mtu 1360" on the VIP route and the
+> client's second send fails with EMSGSIZE. With 2/2 no exception is
+> created and the second send goes out at 1400 again. IPv4 still worked
+> with 1/2, but only because udp_err() also calls ipv4_sk_update_pmtu(),
+> which 1/2 did not change.
 > 
-> 1/2 ipv6: set IP6SKB_FORWARDED in ip6_forward() and use the forwarding
->     MTU in ip6_skb_dst_mtu() when it is set:
+> That exposed a hole in 1/2. A forged error whose quoted source port
+> matches any unconnected UDP socket on the host (0.0.0.0:5353 in my test)
+> still puts "mtu 600" on 127.0.0.1 through ipv4_sk_update_pmtu().
 > 
-> 	} else if ((IP6CB(skb)->flags & IP6SKB_FORWARDED) && !dst_xfrm(dst)) {
-> 		mtu = ip6_dst_mtu_maybe_forward(dst, true);
-> 	} else {
-> 		mtu = dst_mtu(dst);
-> 	}
+> For v2 I would accept an update on a local route only when the ICMP
+> error arrived on a loopback device. The check would go in
+> ipv4_update_pmtu(), __ipv4_sk_update_pmtu(), ipv4_sk_update_pmtu() and
+> ip6_update_pmtu(), which ip6_sk_update_pmtu() also calls. Errors the
+> host generates for itself, including the ones from IPVS, are delivered
+> on lo. An error from another host cannot be about a packet to a local
+> address, because such a packet never leaves the host:
 > 
->     ip6_skb_dst_mtu() moves below ip6_dst_mtu_maybe_forward(). The xfrm
->     case is excluded because __xfrm6_output() calls ip6_skb_dst_mtu() on
->     the bundle before xfrm_output() clears IP6CB, and the forwarding MTU
->     of the bundle has no IPsec overhead in it.
+> static bool ip6_rt_pmtu_ignore_local(const struct dst_entry *dst,
+> 				     const struct sk_buff *skb)
+> {
+> 	return (dst_rt6_info(dst)->rt6i_flags & RTF_LOCAL) &&
+> 	       !(skb->dev->flags & IFF_LOOPBACK);
+> }
 > 
-> 2/2 ipvs: v1, plus:
->   - NAT/DR set IPSKB_FORWARDED / IP6SKB_FORWARDED.
->   - Local clients (NF_INET_LOCAL_OUT) keep dst_mtu(), as before v1, so
->     that maybe_update_pmtu() still passes the learned PMTU to the socket.
->   - Tunnels: only the inner check uses the forwarding MTU. The outer
->     header is not marked, like an IP tunnel device, so a learned PMTU
->     still applies to it and IPVS fragments the outer packet. I did this
->     because ip_vs_in_icmp_v6() does not relay a PTB from the tunnel path,
->     so for IPv6 fragmenting the outer packet is the only thing that keeps
->     the tunnel working when the path MTU really is lower.
->   - IPv6 xfrm dst keeps dst_mtu(), as you suggested.
->   - ip_vs_in_icmp(): AF_INET check, and relay
->     min(max(reported, ip_rt_min_pmtu), ip_dst_mtu_maybe_forward()).
+> and the same with rt->rt_type == RTN_LOCAL for IPv4.
 > 
-> Tested on net-next (82560a7ce5dd) + your patch, KASAN, in network
-> namespaces: base, base + 1/2, base + 1/2 + 2/2. The attacker is on
-> another subnet and sends one ICMP quoting a made-up UDP datagram from the
-> director to the real server. Client packets are DF UDP:
+> Tested in network namespaces on net-next 71a58f7ebc7c plus your v6,
+> with KASAN, comparing the base kernel, + v1 and + v2:
 > 
->                                       base       +1/2       +1/2+2/2
->   plain IPv6 router, PTB 1280         PTB 1280   3/3        3/3
->   IPv6 router -> ESP tunnel, 1440     PTB 1422   PTB 1422   PTB 1422
->   NAT v4 forged 1000 / v6 1300        rejected   rejected   3/3, no frags
->   DR v4 forged 1000 / v6 1300 (*)     rejected   rejected   3/3
->   TUN v4 forged 1000                  rejected   rejected   3/3, outer frag
->   TUN v6 forged 1380                  PTB 1340   PTB 1340   3/3, outer frag
->   TUN v4 real 1400 hop                relays 1480, then 1380  relays 1380
->   route "mtu 1100" (v4), "mtu lock 1300" (v6), real lower link
->   behind the director, local clients  unchanged in all three
->   KASAN reports                       0          0          0
+>   IPVS local client, unconnected UDP, IPv4  learns 1380 on all three
+>   IPVS local client, unconnected UDP, IPv6  learns 1360 on base and v2;
+>                                             never learns with v1
+>   forged error via the UDP socket path,     mtu 600 on base and v1;
+>   quoting 127.0.0.1                         none with v2
+>   forged errors quoting 127.0.0.1, a VIP    exception on base;
+>   on lo, or an own IPv6 address             none with v1 and v2
+>   forged errors quoting a remote address    exception on all three
+>   IPVS TCP local client over IPIP           works on all three
 > 
-> (*) For DR v4 only when the ICMP arrives before IPVS has cached the
-> route to the real server. With a cached route the base kernel ignored a
-> later exception (ip route get showed "cache expires 598sec mtu 1000",
-> but 1200-byte packets still went through), so the cached dest_dst does
-> not see a new exception for an on-link destination. I have not looked
-> further at why.
+> KASAN, lockdep and WARN reported nothing.
 > 
-> Two things from these tests:
-> 
-> 1. With a forged PTB below 1320, IPv6 TUN currently drops every client
->    packet without an error: the tunnel MTU drops below IPV6_MIN_MTU and
->    __ip_vs_get_out_rt_v6() goes to err_put. 2/2 fixes this for forwarded
->    packets, because the forwarding MTU is used.
-> 
-> 2. 1/2 changes one thing for plain IPv6 routers. An unlocked route MTU
->    ("ip -6 route add ... mtu 1300") is ignored by the ip6_forward()
->    check today but enforced on output; with 1/2 it is not enforced for
->    forwarded packets. "mtu lock 1300" still is. IPv6 keeps a learned
->    PMTU and a configured route MTU in the same metric, which is why
->    ip6_dst_mtu_maybe_forward() only trusts a locked one. Keeping the
->    unlocked route MTU would mean looking at the fib6_info for exception
->    routes. David, is this change acceptable, or should forwarded packets
->    keep an unlocked route MTU?
-> 
-> Not addressed: a real lower MTU on the IPv6 tunnel path. The PTB quotes
-> the ip6ip6 packet, IPVS does not relay it, and no tunnel device learns
-> from it, so the client is never told. That is the same before and after
-> these patches.
-> 
-> How do you want to route this? 1/2 is net-next, 2/2 depends on it and on
-> your patch. I can send both to netdev as one series, if Pablo and
-> Florian agree, or 1/2 first.
+> One case I have not tested is VRF. As far as I can tell, an error that
+> the host generates for itself inside a VRF is delivered on the VRF
+> device rather than lo, so with v2 an IPVS local client in a VRF would
+> no longer get these updates. Is that a setup IPVS needs to support?
 
-	The changes sound good.
+	Not sure.
 
-	Currently we have many pending patches for IPVS and
-I'm about to open two ipvs trees to speedup the processing.
-If you prefer, you can send your net-next patch but I'll take
-any IPVS patch(es) when I'm ready.
+> If this direction looks right to you, I'll send it as v2.
+
+	Sounds good...
 
 Regards
 
