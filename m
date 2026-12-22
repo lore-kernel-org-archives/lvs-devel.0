@@ -1,77 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.238.174.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861806;
-	b=pJAYLOWSr3PMUosV2IwqYMHsx4DYPcO0CZPWtfi1yjLV4blhKgmgJMDwXSo5477YGHnj
-	 j2rBTyXP4dhBicVJxleO7zBQt4RymbT1V59GgfLyFQUs6pCMD92XCNsnmnNOdGPxEZ3IR
-	 DefhrYL6HrIPSYENIVl+AR5w4k/Lq+3Xe0v/vAWTJQWr8mbKT6WDtVWHbDMmpICnMZtFj
-	 u+HoU3dnQokwnp1cni160+09a/x4ER6WjUKIbCG26QmDDQxs2ixEi6wXzF253AhY+hjNr
-	 V/XNpbwvBeGbFeWh1pB6HRt3CDZH6I27iiUFjoilxSH3bdAauQGNDmYm8+A3Dou4E5g==
+	t=1797931273;
+	b=d/zgLArku6Zukn7zb/nByciCXhJw/rTeZLYFszwAUj6xlY84eyfA5jYNGBhUEjrfqBXQ
+	 6t9kwqX/xnNWgajMD1g59QmaWuruu2GLMUTaLbi/IdCi4YAHuDyCDv41xM6sauQ5C1faV
+	 dALjj4j+xG+3BJG28SjvHV/ZF0k+7QpLkbQN1t5bqtMtpDlsDR6EhHgF8EsMpcKOEnnq/
+	 TTvyPMzhrXOWkr8EDmB5D4KEoX3Oo1TZsFoBECvP5Ablv/ezVq67TmOOqMpA7kymR9GrJ
+	 VYFJIPEU5rMeMTaqwzSqVM6ZTtbDplQbeBI0omJr7I3PNQ7IFot7/iJ9sznj6ObdDiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861806;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=/n0FFxVIJ958RHDQcQY0p1G+pxdO/Lzfdxn85bjFLSQ=;
-	b=iXnJ+hoMrI4PERjiok3b/K5TmW2u3SLrij2gv5wcJL1GJwb6tpJywBnZCwar2SOSC+zW
-	 v4wp8jT1WtfyWbHV9/EiimLhJoTIQzpXU5ysuBsz9wUYOEWuE7LJQs9dyQhWdOGBkPAnI
-	 0t6TA15fzvr3cnna/6+FD4DmmSQtH0rZlat7cunNNxrvjQ4wCOGNyIhT4sr2XJKxt+QiC
-	 Nk4ogW20VogS5sKsdHljeXrLEw9RBfYLLYst+lWMVF+doaLrCP6r58KrHfI5DGLJ5KXOA
-	 1rR92hNUHkj5Mt/wHqNbAY31PLnnadjGdxL4ievTilUSLTARapvm3674nccBwUHaBOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797931273;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+PM5lnGXnZOAwb1qC+ODGIQ+rJ7SrhF3JGCSu3uewbk=;
+	b=XkeVUXjCgDbGUOBGrQ/167Jg+fDmiHyY25gJ8yI9C09so3ng62cmEvMNCMMcfaRIlcpw
+	 amuXlU/Pj2GcwIVbf88/Cr5SJUf9jC1B0pWXxK66sJWLn4NX3JNOZkaz2qbTVuTq2CoOf
+	 jvLiEKUbWYlBccRgHmqrgG5sZueySzYTJsIZzaPQxzC65nuVOWt94tc0CkdXAkMaaf7Aq
+	 DgVA1ZH3umY3e10F4sIh52Osm6eK0yxUpP94iCkYnVMpUzb15nx/Gj0hn2qMuP0Y1xCuu
+	 nx2o5x2HTOZmg3V1Gnjv2qE7MjIokCKH12pR47s2Xq3lBAOyDjRX8dGtMRqLpW7i3DQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ssi.bg;
-	spf=pass smtp.mailfrom=ssi.bg;
-	dkim=pass header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=nuY09Yq4;
-	arc=none smtp.remote-ip=193.238.174.39
-Received: from mx.ssi.bg (mx.ssi.bg [193.238.174.39])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB8F606A31A;
-	Mon, 21 Dec 2026 14:03:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB8F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ssi.bg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ssi.bg
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wFYpszKA;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6E529606A681;
+	Tue, 22 Dec 2026 09:21:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E529606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=ssi.bg header.i=@ssi.bg header.a=rsa-sha256 header.s=ssi header.b=nuY09Yq4
-Received: from mx.ssi.bg (localhost [127.0.0.1])
-	by mx.ssi.bg (Potsfix) with ESMTP id 43C6720639;
-	Mon, 21 Dec 2026 16:03:17 +0200 (EET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ssi.bg; h=cc:cc
-	:content-type:content-type:date:from:from:in-reply-to:message-id
-	:mime-version:references:reply-to:subject:subject:to:to; s=ssi;
-	 bh=/n0FFxVIJ958RHDQcQY0p1G+pxdO/Lzfdxn85bjFLSQ=; b=nuY09Yq4zqeF
-	VGNWUYPrrlDdaJo5JZqXdnLBAfUW46CTTuPLtxmfhFRvbj7CA/M7qVxySD7c+v8l
-	E+k+mBj4BeceI9zgAzYpQExLdZEX4Ka6E6kKCNGT9oCizzg8acrv+Sb/QWXmo5DU
-	Q+8C8CwaxGyhDunID2hCqQFLsHjf4X7l1S5xKwcBV5b2/3YVTuCxxdDqyio03WmK
-	BO42dHdQvOBLtocbJIvEiOyq7tYNvdSW8XrBYYlztxJWKSTZFg3l+TVyKmq2jYQ5
-	yM1EmcTOej6m/94DbJDo7smvSYwxIZjKqCK27OPUsdUhnSIiyD70zMGdc9uake/r
-	pOPDEOpMq5TtMbK8idknR6QwHATSji27+L/DMKSMHSPMAjnMehgqid2CMvIRfc2F
-	60C629c3sr+HPqEk16ftuwG3cESPyALXIB6sYR1g7fA7turAvLK/KKfw9uzNNQiH
-	28cZVD5S/290KHlCgLi5FriX8/XUh7XSng+XlzitWQnuvlVRe6JBt1zBjaeiuKU3
-	ppWzeYiTudD0naRQIqPjJ5JZsJKlQWhzqnJjxfU/MkWphuuv8FR9cIsiiL/fqGwj
-	gx0z8McqqJq+K2aoRG12y9IxESAPSo7JaN/uDtDWm9O7XN2hhAp7rQIIqGM1hliq
-	Lrjz0gzENfOs3yZobGYiubR3Hwa0gfk=
-Received: from box.ssi.bg (box.ssi.bg [193.238.174.46])
-	by mx.ssi.bg (Potsfix) with ESMTPS;
-	Mon, 21 Dec 2026 16:03:17 +0200 (EET)
-Received: from ja.ssi.bg (unknown [213.16.62.126])
-	by box.ssi.bg (Potsfix) with ESMTPSA id C76C7601D8;
-	Mon, 21 Dec 2026 16:03:16 +0200 (EET)
-Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
-	by ja.ssi.bg (8.18.2/8.18.2) with ESMTP id 6BLE34Cv013134;
-	Mon, 21 Dec 2026 16:03:05 +0200
-Date: Mon, 21 Dec 2026 16:03:04 +0200 (EET)
-From: Julian Anastasov <ja@ssi.bg>
-To: No Thanks <lord.xidious@gmail.com>
-cc: zrgu@stu.xjtu.edu.cn, horms@kernel.org, pablo@netfilter.org, fw@strlen.de,
-        lvs-devel@vger.kernel.org, netfilter-devel@vger.kernel.org,
-        netdev@vger.kernel.org, regressions@lists.linux.dev,
-        xingfeng@stu.xjtu.edu.cn, p-zhang@xjtu.edu.cn
-Subject: Re: [BUG] ipvs: replies of a connection leave with the address of
- another virtual service after a conn_tab resize
-In-Reply-To: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
-Message-ID: <75188c7c-2073-52e2-2a2e-047a76270bd9@ssi.bg>
-References: <CAJiLh+1RkVZA+AH_eEDYvW76Jpa4vMgr7wayFxQVg4XZttuOsg@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=wFYpszKA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=wFYpszKA+fuDWHpZ6nK15DoLwpeWVBw5nEiBB5xj81gOD3KYDtHFXTXN0pamj1mrPEzhE17iTS5Sm
+	 KXrvq0cnr2zNiHVXg/EzO36fdBuCFpVQxdlrtI3Wysen8n+uqYev7u5pxmML0TojrUzxJpY/hje6lv
+	 JR1tCFu67eGDlmfE=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app01-12001 (RichMail) with SMTP id 2ee16b2a4106dfe-22e0f;
+	Tue, 22 Dec 2026 17:21:10 +0800 (CST)
+X-RM-TRANSID:2ee16b2a4106dfe-22e0f
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from  (unknown[223.108.79.102])
+	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b2a40f3ae4-af08d;
+	Tue, 22 Dec 2026 17:21:10 +0800 (CST)
+X-RM-TRANSID:2ee26b2a40f3ae4-af08d
+From: lvjunyu <lvjunyu@cmss.chinamobile.com>
+To: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com
+Cc: netdev@vger.kernel.org,
+	ralf@mandelbit.com,
+	horms@kernel.org,
+	pablo@netfilter.org,
+	netfilter-devel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	lvjunyu@cmss.chinamobile.com,
+	Simon Horman <horms@verge.net.au>,
+	Julian Anastasov <ja@ssi.bg>,
+	lvs-devel@vger.kernel.org
+Subject: [PATCH RFC net-next 5/5] ipvs: use inet_proto_csum_replace*() for CHECKSUM_PARTIAL updates
+Date: Tue, 22 Dec 2026 17:20:50 +0800
+Message-ID: <20261222092050.523576-6-lvjunyu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
+References: <20261222092050.523576-1-lvjunyu@cmss.chinamobile.com>
 X-Mailing-List: lvs-devel@vger.kernel.org
 List-Id: <lvs-devel.vger.kernel.org>
 List-Post: <mailto:lvs-devel@vger.kernel.org>
@@ -81,63 +80,147 @@ List-Unsubscribe: <mailto:lvs-devel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:lvs-devel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 8bit
+
+tcp_partial_csum_update() and udp_partial_csum_update() open-code the
+CHECKSUM_PARTIAL update of the transport checksum for the address and
+length changes, assuming the checksum field holds the uncomplemented
+pseudo-header seed at the offload target.
+
+That does not hold when the rewritten transport header is not the
+offload target, e.g. for the outer UDP header of a locally generated
+encapsulated packet (LCO), whose checksum is complete: the delta is
+then applied with the wrong sign and the peer drops the packet with a
+bad outer UDP checksum.
+
+Call inet_proto_csum_replace*() instead, which tells the seed at the
+offload target apart from a complete checksum and from a disabled one.
+For a checksum at the offload target the result is the same as before:
+both compute the seed plus the address and length deltas, and only
+differ in how they write a zero sum (0x0000 or 0xffff), which the NIC
+treats alike.
+
+Cc: Simon Horman <horms@verge.net.au>
+Cc: Julian Anastasov <ja@ssi.bg>
+Cc: lvs-devel@vger.kernel.org
+Signed-off-by: lvjunyu <lvjunyu@cmss.chinamobile.com>
+---
+ net/netfilter/ipvs/ip_vs_proto_tcp.c | 25 +++++++++++--------------
+ net/netfilter/ipvs/ip_vs_proto_udp.c | 25 +++++++++++--------------
+ 2 files changed, 22 insertions(+), 28 deletions(-)
+
+diff --git a/net/netfilter/ipvs/ip_vs_proto_tcp.c b/net/netfilter/ipvs/ip_vs_proto_tcp.c
+index 25d4576d0e12..30159d4c18a8 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_tcp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_tcp.c
+@@ -130,23 +130,20 @@ tcp_fast_csum_update(int af, struct tcphdr *tcph,
+ 
+ 
+ static inline void
+-tcp_partial_csum_update(int af, struct tcphdr *tcph,
+-		     const union nf_inet_addr *oldip,
+-		     const union nf_inet_addr *newip,
+-		     __be16 oldlen, __be16 newlen)
++tcp_partial_csum_update(struct sk_buff *skb, int af, struct tcphdr *tcph,
++			const union nf_inet_addr *oldip,
++			const union nf_inet_addr *newip,
++			__be16 oldlen, __be16 newlen)
+ {
+ #ifdef CONFIG_IP_VS_IPV6
+ 	if (af == AF_INET6)
+-		tcph->check =
+-			~csum_fold(ip_vs_check_diff16(oldip->ip6, newip->ip6,
+-					 ip_vs_check_diff2(oldlen, newlen,
+-						csum_unfold(tcph->check))));
++		inet_proto_csum_replace16(&tcph->check, skb, oldip->ip6,
++					  newip->ip6, true);
+ 	else
+ #endif
+-	tcph->check =
+-		~csum_fold(ip_vs_check_diff4(oldip->ip, newip->ip,
+-				ip_vs_check_diff2(oldlen, newlen,
+-						csum_unfold(tcph->check))));
++		inet_proto_csum_replace4(&tcph->check, skb, oldip->ip,
++					 newip->ip, true);
++	inet_proto_csum_replace2(&tcph->check, skb, oldlen, newlen, true);
+ }
+ 
+ 
+@@ -191,7 +188,7 @@ tcp_snat_handler(struct sk_buff *skb, struct ip_vs_protocol *pp,
+ 
+ 	/* Adjust TCP checksums */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+-		tcp_partial_csum_update(cp->af, tcph, &cp->daddr, &cp->vaddr,
++		tcp_partial_csum_update(skb, cp->af, tcph, &cp->daddr, &cp->vaddr,
+ 					htons(oldlen),
+ 					htons(skb->len - tcphoff));
+ 	} else if (!payload_csum) {
+@@ -274,7 +271,7 @@ tcp_dnat_handler(struct sk_buff *skb, struct ip_vs_protocol *pp,
+ 	 *	Adjust TCP checksums
+ 	 */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+-		tcp_partial_csum_update(cp->af, tcph, &cp->vaddr, &cp->daddr,
++		tcp_partial_csum_update(skb, cp->af, tcph, &cp->vaddr, &cp->daddr,
+ 					htons(oldlen),
+ 					htons(skb->len - tcphoff));
+ 	} else if (!payload_csum) {
+diff --git a/net/netfilter/ipvs/ip_vs_proto_udp.c b/net/netfilter/ipvs/ip_vs_proto_udp.c
+index ab3ab9524168..452184a7534e 100644
+--- a/net/netfilter/ipvs/ip_vs_proto_udp.c
++++ b/net/netfilter/ipvs/ip_vs_proto_udp.c
+@@ -118,23 +118,20 @@ udp_fast_csum_update(int af, struct udphdr *uhdr,
+ }
+ 
+ static inline void
+-udp_partial_csum_update(int af, struct udphdr *uhdr,
+-		     const union nf_inet_addr *oldip,
+-		     const union nf_inet_addr *newip,
+-		     __be16 oldlen, __be16 newlen)
++udp_partial_csum_update(struct sk_buff *skb, int af, struct udphdr *uhdr,
++			const union nf_inet_addr *oldip,
++			const union nf_inet_addr *newip,
++			__be16 oldlen, __be16 newlen)
+ {
+ #ifdef CONFIG_IP_VS_IPV6
+ 	if (af == AF_INET6)
+-		uhdr->check =
+-			~csum_fold(ip_vs_check_diff16(oldip->ip6, newip->ip6,
+-					 ip_vs_check_diff2(oldlen, newlen,
+-						csum_unfold(uhdr->check))));
++		inet_proto_csum_replace16(&uhdr->check, skb, oldip->ip6,
++					  newip->ip6, true);
+ 	else
+ #endif
+-	uhdr->check =
+-		~csum_fold(ip_vs_check_diff4(oldip->ip, newip->ip,
+-				ip_vs_check_diff2(oldlen, newlen,
+-						csum_unfold(uhdr->check))));
++		inet_proto_csum_replace4(&uhdr->check, skb, oldip->ip,
++					 newip->ip, true);
++	inet_proto_csum_replace2(&uhdr->check, skb, oldlen, newlen, true);
+ }
+ 
+ 
+@@ -183,7 +180,7 @@ udp_snat_handler(struct sk_buff *skb, struct ip_vs_protocol *pp,
+ 	 *	Adjust UDP checksums
+ 	 */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+-		udp_partial_csum_update(cp->af, udph, &cp->daddr, &cp->vaddr,
++		udp_partial_csum_update(skb, cp->af, udph, &cp->daddr, &cp->vaddr,
+ 					htons(oldlen),
+ 					htons(skb->len - udphoff));
+ 	} else if (!payload_csum && (udph->check != 0)) {
+@@ -267,7 +264,7 @@ udp_dnat_handler(struct sk_buff *skb, struct ip_vs_protocol *pp,
+ 	 *	Adjust UDP checksums
+ 	 */
+ 	if (skb->ip_summed == CHECKSUM_PARTIAL) {
+-		udp_partial_csum_update(cp->af, udph, &cp->vaddr, &cp->daddr,
++		udp_partial_csum_update(skb, cp->af, udph, &cp->vaddr, &cp->daddr,
+ 					htons(oldlen),
+ 					htons(skb->len - udphoff));
+ 	} else if (!payload_csum && (udph->check != 0)) {
+-- 
+2.43.0
 
 
-	Hi David,
-
-On Sun, 20 Dec 2026, No Thanks wrote:
-
-> Hi Julian,
-> 
-> You said the NAT-collision patch in your reply was not tested yet, so
-> I tested it.
-> 
-> Setup: v7.4-rc7 with your "[PATCH RFC nf v2] ipvs: fix connection
-> reuse with the resizable hash tables" applied first, then this patch
-> on top. Two network namespaces for client and real server, two NAT
-> virtual services (VIP1, VIP2) sharing one real server, rr scheduler,
-> ipvsadm/iptables NAT as in the bug report. I wrote a reproducer
-> following the scenario in your and Daniel's messages: a client opens
-> a connection to VIP1 from a given source port, the real server
-> closes, the client reconnects from the same source port to VIP2,
-> repeated continuously under load for 30 seconds, while watching with
-> tcpdump for a SYN-ACK whose source address does not match the VIP the
-> client actually connected to. I ran three variants of this: one that
-> forces conn_tab to resize on every check (conn_lfactor=0), one that
-> only lets it grow, and one that holds the table at a fixed size, to
-> see whether the bug needs a resize in either direction or happens
-> regardless.
-> 
-> Unpatched (v7.4-rc7, no ipvs fix): misrouted SYN-ACKs in all three
-> variants, 771 to 1223 wrong out of roughly 6000 to 7000 pairs per
-> 30-second run, resize counts (checked independently with a kprobe on
-> conn_resize_work_handler) ranging from 21 to 169 depending on the
-> variant.
-> 
-> With v2 and this patch applied: zero misrouted SYN-ACKs in all three
-> variants, with resize counts in the same range as the unpatched runs
-> (21 to 169), so the fix is not just happening to avoid resizes.
-> 
-> To make sure the NAT-collision patch itself was doing the work, and
-> not just its v2 prerequisite, I reverted this patch alone, rebuilt
-> with v2 still applied, and reran the same three variants: the
-> misrouting came back in all three (923, 359 and 1016 wrong
-> respectively), confirming this patch is what is needed, not only v2.
-> 
-> It builds with W=1 and no warnings, and checkpatch.pl --strict reports
-> no errors or warnings.
-> 
-> The test setup and analysis were prepared with the help of Claude, an
-> AI coding assistant. I read the patch, built it, and ran every test
-> myself.
-> 
-> Tested-by: David Fisk <lord.xidious@gmail.com>
-
-	Thank you for the testing! I'll push it forward soon...
-
-Regards
-
---
-Julian Anastasov <ja@ssi.bg>
 
